@@ -1,0 +1,9 @@
+# Backend requirements
+fastapi[standard]
+uvicorn[standard]
+sqlalchemy
+pydantic
+mysqlclient
+python-dotenv
+passlib
+python-jose

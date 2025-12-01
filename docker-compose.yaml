@@ -1,0 +1,35 @@
+version: '3'
+
+services:
+  backend:
+    build:
+      context: backend
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - kotbd
+    restart: always
+
+  db:
+    image: mariadb:10.6.4-focal
+    environment:
+      - MYSQL_RANDOM_ROOT_PASSWORD='1'
+      - MYSQL_DATABASE=bookdb
+      - MYSQL_USER=appuser
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+    expose:
+      - 3306
+
+  frontend:
+    build:
+      context: frontend
+    networks:
+      - kotbd
+      - external
+    restart: always
+      
+networks:
+  kotbd:
+    internal: true
+  external:
+    external: true   
